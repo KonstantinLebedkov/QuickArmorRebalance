@@ -16,4 +16,6 @@ Initialize submodules, then configure the project with Visual Studio C++, CMake,
 
 The published DLL has SHA-256 `5871f3487de05779476aa861c9990d70b3c8aefdf369a857cc8a3866d0e8d18b`. This hash identifies the released binary; it is not a compatibility check or a restriction on rebuilding.
 
+The `release/` directory contains the banner, publication text and a script for building the installable ZIP from a compiled DLL.
+
 The original QAR license and CommonLibSSE-NG licensing terms remain applicable. See the license files in this repository and the [CommonLibSSE-NG repository](https://github.com/alandtse/CommonLibSSE-NG).
