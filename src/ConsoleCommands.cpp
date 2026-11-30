@@ -51,8 +51,6 @@ bool QuickArmorRebalance::InstallConsoleCommands() {
     if (bOnce) return true;
     bOnce = true;
 
-    SKSE::AllocTrampoline(1 << 4);
-
     logger::trace("Adding console command hook");
     REL::Relocation<std::uintptr_t> hookPoint;
 

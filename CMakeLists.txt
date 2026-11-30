@@ -44,10 +44,12 @@ file(GLOB_RECURSE source_files
 
 #set(COMMONLIB_PREBUILT ON CACHE BOOL "" FORCE)
 add_subdirectory(lib/commonlibsse-ng)
+include(lib/commonlibsse-ng/cmake/CommonLibSSE.cmake)
 
 # Setup your SKSE plugin as an SKSE plugin!
 #find_package(CommonLibSSE CONFIG REQUIRED)
 add_commonlibsse_plugin(${PROJECT_NAME} SOURCES ${source_files} src/plugin.cpp)
+target_compile_definitions(${PROJECT_NAME} PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN UNICODE _UNICODE)
 target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_23) # <--- use C++23 standard
 target_precompile_headers(${PROJECT_NAME} PRIVATE src/PCH.h) # <--- PCH.h is required!
 target_include_directories(${PROJECT_NAME} PRIVATE include)

@@ -595,7 +595,9 @@ bool ImGuiIntegration::Start(void callback()) {
 
     g_RenderCallback = callback;
 
-    SKSE::AllocTrampoline(14 * 2);
+    // CommonLib initializes the plugin trampoline only once. Reserve space for
+    // every call hook before installing the first one (8 hooks, 14 bytes each).
+    SKSE::AllocTrampoline(256);
 
     // D3DInitHook::post_init_callbacks.push_back(postInitCallback);
     logger::trace("Adding D3DInit hook");
@@ -603,8 +605,6 @@ bool ImGuiIntegration::Start(void callback()) {
 
     logger::trace("Adding DXGIPresent hook");
     write_thunk_call<DXGIPresentHook>();
-
-    SKSE::AllocTrampoline(14);
 
     logger::trace("Adding input hook");
     write_thunk_call<InputFunc>();

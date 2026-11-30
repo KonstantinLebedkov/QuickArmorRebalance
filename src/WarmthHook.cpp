@@ -63,11 +63,9 @@ namespace {
 }
 
 void QuickArmorRebalance::InstallWarmthHooks() {
-    SKSE::AllocTrampoline(14 * 1);
     write_thunk_call<GetWarmthRatingHook>();
 
     if (REL::Module::IsAE()) {
-        SKSE::AllocTrampoline(14 * 1);
         write_thunk_call<WarmthCalcFuncVisitHook>();
     }
 }

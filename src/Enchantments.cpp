@@ -262,7 +262,6 @@ void QuickArmorRebalance::InstallEnchantmentHooks() {
     if (bOnce) return;
     bOnce = true;
 
-    SKSE::AllocTrampoline(14 * 2);
     write_thunk_call<TESObjectREFR_Initialize>();
     write_thunk_call<TESObjectREFR_Reset>();
 }
